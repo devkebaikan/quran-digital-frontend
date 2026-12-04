@@ -1,0 +1,198 @@
+/* ===== Modal Detail Doa ===== */
+.doaa-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+@media (min-width: 640px) {
+  .doaa-modal-overlay { align-items: center; padding: 24px; }
+}
+
+.doaa-modal {
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+  max-width: 520px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  border-radius: 28px 28px 0 0;
+  padding: 24px 20px 32px;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: doaa-slide-up 250ms ease-out;
+}
+@media (min-width: 640px) {
+  .doaa-modal {
+    border-radius: 28px;
+    max-height: 85vh;
+    padding: 28px 28px 32px;
+  }
+}
+
+@keyframes doaa-slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.doaa-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.doaa-modal-judul {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text);
+  margin: 0;
+  flex: 1;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.doaa-modal-tutup {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 150ms ease, color 150ms ease;
+}
+.doaa-modal-tutup:hover {
+  background: var(--border);
+  color: var(--text);
+}
+.doaa-modal-tutup:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.doaa-modal-grup {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.doaa-modal-arab-wrap {
+  background: linear-gradient(135deg, #1b4048 0%, #14343b 100%);
+  border-radius: 18px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+
+.doaa-modal-arab {
+  font-family: var(--font-arab);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: var(--arab-line-height);
+  word-spacing: var(--arab-word-spacing);
+  text-align: right;
+  direction: rtl;
+  color: #ffffff;
+  margin: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Baris aksi salin — berada di bawah kartu Arab, bukan melayang */
+.doaa-modal-copy-bar {
+  margin-bottom: 16px;
+  padding-top: 4px;
+}
+.doaa-modal-copy-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.doaa-modal-copy-row:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.doaa-modal-copy-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.doaa-modal-copy-row.copied {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.doaa-modal-latin,
+.doaa-modal-idn,
+.doaa-modal-referensi {
+  margin-bottom: 14px;
+}
+
+.doaa-modal-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.doaa-modal-latin p,
+.doaa-modal-idn p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 0;
+}
+
+.doaa-modal-referensi p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.doaa-modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.doaa-modal-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}

@@ -1,0 +1,65 @@
+/* Halaman ringan untuk tautan satu ayat (/quran/:surahId/:ayahNumber). */
+.ayat-halaman {
+  max-width: 760px;
+}
+.ayat-halaman-kartu {
+  box-sizing: border-box;
+  padding: 24px 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.ayat-halaman-ref {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ayat-halaman-kartu .arab {
+  margin: 20px 0 24px;
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+}
+.ayat-halaman-kartu .arti {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.ayat-halaman-audio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.ayat-halaman-audio .audio-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ayat-halaman-audio span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.ayat-halaman-tautan {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ayat-halaman-tautan:hover {
+  text-decoration: underline;
+}
+.ayat-halaman-kosong {
+  padding: 48px 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .ayat-halaman-kartu {
+    padding: 32px;
+  }
+}

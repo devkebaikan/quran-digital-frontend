@@ -1,8 +1,9 @@
 // Lapisan data sederhana: cache in-memory + localStorage, stale-while-revalidate,
 // dan de-duplikasi request (aman untuk StrictMode: hanya satu fetch berjalan).
-const API =
-  (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_URL) ||
-  "http://localhost:3000";
+import { BASE_API } from "./utils/api";
+import { ENABLED_QARI, filterQariTersedia } from "./data/enabledQari";
+
+const API = BASE_API;
 
 // durasi segar (ms) per jenis data
 const TTL_SESI_SAME = 1000 * 60 * 60 * 24; // daftar surat & qari: segar selama sesi
@@ -20,10 +21,34 @@ function lsKey(kunci) {
 }
 
 function simpanLS(kunci, data) {
+  const nilai = JSON.stringify({ v: 1, ts: Date.now(), data });
   try {
-    localStorage.setItem(lsKey(kunci), JSON.stringify({ v: 1, ts: Date.now(), data }));
+    localStorage.setItem(lsKey(kunci), nilai);
   } catch {
-    /* storage penuh / private mode — abaikan */
+    // Storage penuh: bersihkan cache ayat/audio terlama lalu coba simpan ulang sekali
+    try {
+      const kandidat = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.startsWith("quran_ayat_") || k.startsWith("quran_audio_"))) {
+          let ts = 0;
+          try {
+            ts = JSON.parse(localStorage.getItem(k))?.ts || 0;
+          } catch {
+            ts = 0;
+          }
+          kandidat.push({ k, ts });
+        }
+      }
+      kandidat.sort((a, b) => a.ts - b.ts);
+      const hapusCount = Math.max(1, Math.ceil(kandidat.length / 2));
+      for (let i = 0; i < hapusCount && i < kandidat.length; i++) {
+        localStorage.removeItem(kandidat[i].k);
+      }
+      localStorage.setItem(lsKey(kunci), nilai);
+    } catch {
+      /* tetap gagal / private mode — abaikan */
+    }
   }
 }
 
@@ -96,6 +121,14 @@ function fetchBaru(kunci, url, ttl, persist, map) {
 }
 
 export const cacheData = {
+  // baca cepat sinkron dari memory cache (tanpa tunggu microtask/skeleton)
+  suratSync() {
+    return memCache.get("surat")?.data || null;
+  },
+  ayatSync(idSurat) {
+    if (!idSurat) return null;
+    return memCache.get(`ayat_v2_${idSurat}`)?.data || null;
+  },
   // daftar surat (segar selama sesi, persist 24 jam)
   surat() {
     return ambil("surat", `${API}/api/surah`, {
@@ -106,19 +139,26 @@ export const cacheData = {
   },
   // daftar qari (dimuat sekali, persist 24 jam)
   qari() {
-    return ambil("reciters", `${API}/api/reciters`, {
+    const kunci = `reciters_${ENABLED_QARI.map((q) => q.id).join("_")}`;
+    return ambil(kunci, `${API}/api/reciters`, {
       ttl: TTL_SESI_SAME,
       persist: true,
       map: (d) => d.reciters || [],
-    });
+    }).then(({ data, stale }) => ({ data: filterQariTersedia(data), stale }));
   },
-  // ayat per surat (persist 24 jam)
+  // ayat per surat (persist 24 jam) — kunci v2: struktur data berubah (ditambahkan field text_indopak)
   ayat(idSurat) {
-    return ambil(`ayat_${idSurat}`, `${API}/api/surah/${idSurat}/ayat`, {
+    return ambil(`ayat_v2_${idSurat}`, `${API}/api/surah/${idSurat}/ayat`, {
       ttl: TTL_JAM,
       persist: true,
       map: (d) => d.verses || [],
     });
+  },
+  // prefetch ayat di latar belakang (abaikan error agar tidak mengganggu UI)
+  prefetchAyat(idSurat) {
+    if (!idSurat) return;
+    if (memCache.has(`ayat_v2_${idSurat}`) || inFlight.has(`ayat_v2_${idSurat}`)) return;
+    this.ayat(idSurat).catch(() => {});
   },
   // data audio per qari+surat (persist 24 jam)
   audio(idQari, idSurat) {

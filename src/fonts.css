@@ -1,0 +1,19 @@
+@font-face {
+  font-family: "LPMQ Isep Misbah";
+  src: url("/fonts/LPMQIsepMisbah.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  src: url('/fonts/Amiri-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'surah-name-v4-icon';
+  src: url('/fonts/surah-name-v4.ttf') format('truetype');
+  font-display: block;
+}

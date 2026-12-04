@@ -1,0 +1,73 @@
+/* Penanda ayat — satu sumber gaya untuk mode Semua Ayat dan Per Ayat.
+   Font angka sengaja tidak memakai --font-quran agar identik di model
+   LPMQ maupun Utsmani. */
+.ayah-marker {
+  --marker-color: #b8892b; /* emas, mode terang */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55em; /* mengikuti ukuran teks ayat */
+  height: 1.55em;
+  margin: 0 0.35em; /* jarak kiri-kanan, tidak menempel */
+  vertical-align: middle;
+  transform: translateY(-0.12em); /* sejajarkan dengan tengah huruf */
+  color: var(--marker-color);
+  line-height: 1;
+  direction: ltr;
+  unicode-bidi: isolate;
+  user-select: none;
+  flex-shrink: 0;
+  font-size: inherit;
+}
+
+[data-tema='gelap'] .ayah-marker,
+.dark .ayah-marker,
+[data-theme='dark'] .ayah-marker {
+  --marker-color: #e0b24a;
+}
+
+/* Ayat aktif: penanda ikut lebih terang, tetap oranye-keemasan. */
+.ayat-aktif .ayah-marker,
+.mushaf-ayat-sorot .ayah-marker {
+  --marker-color: #e0a93b;
+}
+
+[data-tema='gelap'] .ayat-aktif .ayah-marker,
+[data-tema='gelap'] .mushaf-ayat-sorot .ayah-marker,
+.dark .ayat-aktif .ayah-marker,
+.dark .mushaf-ayat-sorot .ayah-marker,
+[data-theme='dark'] .ayat-aktif .ayah-marker,
+[data-theme='dark'] .mushaf-ayat-sorot .ayah-marker {
+  --marker-color: #ffc857;
+}
+
+.ayah-marker__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ayah-marker__num {
+  position: relative;
+  font-family: "Noto Naskh Arabic", "Amiri", "Scheherazade New", serif;
+  font-weight: 700;
+  font-size: 0.5em; /* relatif terhadap .ayah-marker, bukan teks ayat */
+  line-height: 1;
+  color: inherit;
+  letter-spacing: 0;
+  font-feature-settings: normal;
+}
+
+.ayah-marker__num--1 {
+  font-size: 0.62em;
+}
+
+.ayah-marker__num--2 {
+  font-size: 0.52em;
+}
+
+.ayah-marker__num--3 {
+  font-size: 0.42em;
+}

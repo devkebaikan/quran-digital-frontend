@@ -1,2 +1,521 @@
-:root { color-scheme: light dark; }
-body { margin: 0; }
+@import url('./fonts.css');
+
+:root {
+  --font-arab: "LPMQ Isep Misbah", serif;
+  /* Font teks Arab aktif. Diubah oleh kelas .arab-lpmq / .arab-utsmani.
+     Fallback Amiri/Scheherazade mendukung harakat Utsmani lengkap. */
+  --font-quran: "LPMQ Isep Misbah", "Amiri", "Scheherazade New", serif;
+  --font-surah-name: 'surah-name-v4-icon';
+
+  /* Design Tokens as requested */
+  --bg: #F7FAFC;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --accent: #0f766e;
+  --accent-soft: #dff4f8;
+  --emas: #e5b25d;
+  --emas-teks: #2b2114;
+
+  /* ===== Beranda: token warna container (MODE TERANG) ===== */
+  --ber-bg: #F7FAFC;
+  --ber-card-info: #DCEFFD;
+  --ber-card-info-border: rgba(30, 58, 76, 0.10);
+  --ber-card-info-teks: #1E3A4C;
+  --ber-card-info-sub: #5B7183;
+  --ber-badge-bg: #0f766e;
+  --ber-badge-teks: #ffffff;
+
+  --ber-banner-bg: linear-gradient(135deg, #D0ECD9 0%, #EBF5DF 100%);
+  --ber-banner-border: rgba(187, 226, 198, 0.7);
+  --ber-banner-blob1: #A8D5BA;
+  --ber-banner-blob1-op: 0.4;
+  --ber-banner-blob2: #E8F5DC;
+  --ber-banner-blob2-op: 0.35;
+  --ber-banner-teks: #132E22;
+  --ber-banner-sub: #3B5244;
+
+  --ber-mint: #DFF3E9;
+  --ber-mint-border: rgba(187, 226, 198, 0.7);
+  --ber-mint-teks: #152C22;
+  --ber-mint-ikon: #1f7a70;
+
+  --ber-menu-bg: #E8F5EE;
+  --ber-menu-border: rgba(209, 234, 224, 0.85);
+  --ber-menu-teks: #152C22;
+  --ber-menu-sub: #5C756B;
+  --ber-menu-ikon: #1f7a70;
+  --ber-menu-badge: #18775A;
+
+  /* ===== Kartu menu seragam (mode terang): satu sumber warna ===== */
+  --menu-card-bg: #C9E3D0;           /* latar seragam semua kartu menu beranda */
+  --menu-card-bg-aktif: #AED4B8;     /* efek tekan/active: sedikit lebih gelap */
+  --menu-card-border: #A9D8BF;       /* border tipis mint senada */
+  --menu-card-shadow: 0 2px 8px rgba(20, 120, 100, 0.10);
+  --menu-card-shadow-aktif: 0 1px 4px rgba(20, 120, 100, 0.16);
+  --menu-card-teks: #0F4F45;         /* judul kartu */
+  --menu-card-sub: #365949;          /* keterangan, kontras ≥4.5:1 */
+  --menu-card-ikon: #0F5A41;        /* ikon teal tua di lingkaran terang */
+  --menu-card-ikon-bg: #ffffff;
+  --menu-card-ikon-border: #B9D9C7;
+  --menu-card-ikon-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  --ber-quran: #E8F5EE;
+  --ber-quran-border: rgba(209, 234, 224, 0.85);
+  --ber-quran-teks: #152C22;
+  --ber-quran-ikon: #0F5A41;
+
+  --ber-jadwal: #E4D4F4;
+  --ber-jadwal-border: rgba(74, 47, 107, 0.10);
+  --ber-jadwal-teks: #4A2F6B;
+  --ber-jadwal-ikon: #7B4FB0;
+
+  --ber-kiblat: #D5DDF7;
+  --ber-kiblat-border: rgba(46, 58, 120, 0.10);
+  --ber-kiblat-teks: #2E3A78;
+  --ber-kiblat-sub: #5B7183;
+  --ber-kiblat-ikon: #3F51B5;
+
+  --ber-menu-lain: #D4EBD0;
+  --ber-pengaturan: #CDE8FA;
+  --ber-pengaturan-ikon: #1E88E5;
+  --ber-pengaturan-teks: #1A5276;
+  --ber-pengaturan-sub: #5B7183;
+  --ber-toko: #E2F4F6;
+  --ber-toko-border: rgba(14, 138, 138, 0.25);
+  --ber-toko-teks: #134B50;
+  --ber-toko-sub: #5B7183;
+  --ber-toko-ikon: #0E8A8A;
+  --ber-bersedekah: #FFEBD6;
+  --ber-bersedekah-border: rgba(232, 130, 30, 0.35);
+  --ber-bersedekah-teks: #5C3210;
+  --ber-bersedekah-sub: #8A6A4A;
+  --ber-bersedekah-ikon: #E8821E;
+
+  --ber-ikon-ping: #ffffff;
+  --ber-ikon-ping-border: rgba(207, 232, 225, 1);
+  --ber-ikon-ping-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+
+  --chip-bg: #e2e8f0;
+  --chip-text: #334155;
+  --danger: #b91c1c;
+  --danger-soft: #b91c1c;
+
+  /* Hero Al-Qur'an (halaman daftar surat) */
+  --hero-quran-bg-1: #123c42;
+  --hero-quran-bg-2: #0b2226;
+  --hero-quran-glow: rgba(58, 181, 168, 0.14);
+  --hero-quran-pola: rgba(255, 255, 255, 0.05);
+  --hero-quran-teks: #f4faf9;
+  --hero-quran-redup: rgba(222, 238, 235, 0.72);
+  --hero-quran-emas: #e6c77d;
+  --hero-quran-emas-grad-1: #f0d78c;
+  --hero-quran-emas-grad-2: #d4a24c;
+  --hero-quran-search-bg: rgba(255, 255, 255, 0.06);
+  --hero-quran-search-border: rgba(230, 199, 125, 0.45);
+  --hero-quran-search-border-fokus: rgba(230, 199, 125, 0.9);
+  --hero-quran-search-glow: rgba(230, 199, 125, 0.15);
+  --hero-quran-btn-utama: #3fb2a6;
+  --hero-quran-btn-utama-teks: #0b2f2c;
+  --hero-quran-btn-outline: rgba(255, 255, 255, 0.3);
+  --hero-quran-shadow: 0 18px 40px rgba(7, 35, 39, 0.22);
+
+  /* Spacing teks Arab */
+  --arab-font-size: clamp(1.7rem, 4vw, 2.4rem);
+  --arab-line-height: 2.4;
+  --arab-word-spacing: 0.12em;
+  --arab-block-padding-y: 0.875rem;
+  --arab-aktif-padding-x: 0.08em;
+  --gap-header-ke-arab: 0.5rem;
+  --gap-arab-ke-arti: 0.75rem;
+  --arti-line-height: 1.7;
+  --ayat-card-padding: 14px 16px;
+
+  /* Warna dasar terang (mapped to tokens) */
+  --warna-lat: var(--bg);
+  --warna-kartu: var(--surface);
+  --warna-tekst: var(--text);
+  --warna-tekst-muda: var(--text-muted);
+  --warna-garis: var(--border);
+  --warna-aksen: var(--accent);
+  --warna-aksen-muda: var(--accent-soft);
+  --warna-sapaan: #4688a8;
+
+  /* ===== Beranda: token tampilan ===== */
+  --warna-sub-sapaan: #546e7a;
+  --warna-label-card: #263238;
+  --warna-teks-sekunder-card: #546e7a;
+  --warna-titik-tiga: #00838f;
+
+  /* Satu warna dasar kartu; menu dibedakan oleh warna ikon saja */
+  --warna-card-menu: #dff4f8;
+  --warna-card-tanggal: var(--warna-card-menu);
+
+  /* Grid & kartu menu beranda */
+  --gap-grid-menu: 16px;
+  --tinggi-kartu-menu: 84px;
+  --lebar-beranda: 920px;
+
+  /* Warna ikon */
+  --warna-ikon-utama: #4688a8;
+  --warna-ikon-alquran: #00897b;
+  --warna-ikon-jadwal: #8e24aa;
+  --warna-ikon-kiblat: #3949ab;
+  --warna-ikon-menu: #2e7d32;
+  --warna-ikon-pengaturan: #0288d1;
+  --warna-ikon-bersedekah: #ef6c00;
+
+  /* Bentuk kartu & lingkaran ikon */
+  --border-kartu: rgba(255, 255, 255, 0.7);
+  --bayangan-kartu: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --bayangan-kartu-hover: 0 6px 16px rgba(0, 0, 0, 0.1);
+  --warna-lingkaran-ikon: #ffffff;
+  --bayangan-lingkaran-ikon: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --ukuran-ikon-menu: 48px;
+
+  --pastel-biru: #dbeafe;
+  --pastel-biru-tekst: #1e40af;
+  --pastel-hijau-tosca: #99f6e4;
+  --pastel-hijau-tosca-tekst: #134e4a;
+  --pastel-ungu: #e9d5ff;
+  --pastel-ungu-tekst: #6b21a8;
+  --pastel-biru-keungu: #c7d2fe;
+  --pastel-biru-keungu-tekst: #3730a3;
+  --pastel-hijau-muda: #bbf7d0;
+  --pastel-hijau-muda-tekst: #14532d;
+  --pastel-biru-tombol: #bfdbfe;
+  --pastel-biru-tombol-tekst: #1e3a8a;
+  --pastel-kuning: #fef3c7;
+  --pastel-kuning-tekst: #92400e;
+
+  /* Radius & bayangan */
+  --radius-kartu: 28px;
+  --radius-ikon: 14px;
+  --lebar-maks: 720px;
+
+  /* Ukuran sentuh minimal */
+  --tinggi-sentuh: 44px;
+  --tinggi-ikon: 48px;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --ayat-card-padding: 18px 20px;
+    --lebar-maks: 900px;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --lebar-maks: 1000px;
+  }
+}
+
+[data-tema='gelap'] {
+  --bg: #0b131d;
+  --surface: #132235;
+  --surface-2: #1e334d;
+  --border: #233b59;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #2dd4bf;
+  --accent-soft: #042f2e;
+  --emas: #e5b25d;
+  --emas-teks: #2b2114;
+
+  /* ===== Beranda: token warna container (MODE GELAP FRESH & ELEGAN) ===== */
+  --ber-bg: #0b131d;
+  --ber-card-info: #13273d;
+  --ber-card-info-border: #244265;
+  --ber-card-info-teks: #f1f5f9;
+  --ber-card-info-sub: #94a3b8;
+  --ber-badge-bg: #2dd4bf;
+  --ber-badge-teks: #042f2e;
+
+  --ber-banner-bg: linear-gradient(135deg, #23223a 0%, #222d38 100%);
+  --ber-banner-border: rgba(255, 255, 255, 0.1);
+  --ber-banner-blob1: #2dd4bf;
+  --ber-banner-blob1-op: 0.18;
+  --ber-banner-blob2: #38bdf8;
+  --ber-banner-blob2-op: 0.15;
+  --ber-banner-teks: #f8fafc;
+  --ber-banner-sub: #94a3b8;
+
+  --ber-mint: #113834;
+  --ber-mint-border: #1d5c55;
+  --ber-mint-teks: #ccfbf1;
+  --ber-mint-ikon: #8fd6c8;
+
+  --ber-menu-bg: #133830;
+  --ber-menu-border: #1e5c50;
+  --ber-menu-teks: #ccfbf1;
+  --ber-menu-sub: #94a3b8;
+  --ber-menu-ikon: #8fd6c8;
+
+  /* ===== Kartu menu seragam (mode gelap): satu sumber warna ===== */
+  --menu-card-bg: #164238;
+  --menu-card-bg-aktif: #0D2F28;
+  --menu-card-border: #2C7A66;
+  --menu-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --menu-card-shadow-aktif: 0 1px 4px rgba(0, 0, 0, 0.50);
+  --menu-card-teks: #CCFBF1;
+  --menu-card-sub: #94A3B8;
+  --menu-card-ikon: #8FD6C8;
+  --menu-card-ikon-bg: #1E3A35;
+  --menu-card-ikon-border: rgba(255, 255, 255, 0.10);
+  --menu-card-ikon-shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
+
+  --ber-quran: #113038;
+  --ber-quran-border: #1e4f5a;
+  --ber-quran-teks: #e0f2fe;
+  --ber-quran-ikon: #38bdf8;
+
+  --ber-jadwal: #282142;
+  --ber-jadwal-border: #463b78;
+  --ber-jadwal-teks: #ede9fe;
+  --ber-jadwal-ikon: #a78bfa;
+
+  --ber-kiblat: #1a2847;
+  --ber-kiblat-border: #2d457a;
+  --ber-kiblat-teks: #e0e7ff;
+  --ber-kiblat-sub: #94a3b8;
+  --ber-kiblat-ikon: #818cf8;
+
+  --ber-menu-lain: #16362d;
+  --ber-pengaturan: #162f44;
+  --ber-pengaturan-border: #264e6e;
+  --ber-pengaturan-teks: #e0f2fe;
+  --ber-pengaturan-sub: #94a3b8;
+  --ber-pengaturan-ikon: #38bdf8;
+
+  --ber-toko: #132e35;
+  --ber-toko-border: #22515e;
+  --ber-toko-teks: #ccfbf1;
+  --ber-toko-sub: #94a3b8;
+  --ber-toko-ikon: #2dd4bf;
+
+  --ber-bersedekah: #38241d;
+  --ber-bersedekah-border: #5e3d31;
+  --ber-bersedekah-teks: #ffedd5;
+  --ber-bersedekah-sub: #94a3b8;
+  --ber-bersedekah-ikon: #fb923c;
+  --ber-card-sub: #94a3b8;
+  --ber-card-teks: #f1f5f9;
+
+  --ber-ikon-ping: #24494f;
+  --ber-ikon-ping-border: rgba(255, 255, 255, 0.10);
+  --ber-ikon-ping-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+
+  --chip-bg: #1e334d;
+  --chip-text: #f1f5f9;
+  --danger: #f87171;
+  --danger-soft: #7f1d1d;
+
+  --warna-lat: var(--bg);
+  --warna-kartu: var(--surface);
+  --warna-tekst: var(--text);
+  --warna-tekst-muda: var(--text-muted);
+  --warna-garis: var(--border);
+  --warna-aksen: var(--accent);
+  --warna-aksen-muda: var(--accent-soft);
+  --warna-sapaan: #2dd4bf;
+
+  /* ===== Beranda: versi gelap dari palet yang sama ===== */
+  --warna-sub-sapaan: #94a3b8;
+  --warna-label-card: #f1f5f9;
+  --warna-teks-sekunder-card: #cbd5e1;
+  --warna-titik-tiga: #2dd4bf;
+
+  --warna-card-menu: color-mix(in srgb, var(--warna-ikon-utama) 15%, var(--surface));
+  --warna-card-tanggal: var(--warna-card-menu);
+
+  --warna-ikon-utama: #2dd4bf;
+  --warna-ikon-alquran: #38bdf8;
+  --warna-ikon-jadwal: #a78bfa;
+  --warna-ikon-kiblat: #818cf8;
+  --warna-ikon-menu: #34d399;
+  --warna-ikon-pengaturan: #38bdf8;
+  --warna-ikon-bersedekah: #fb923c;
+
+  --border-kartu: rgba(255, 255, 255, 0.1);
+  --bayangan-kartu: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --bayangan-kartu-hover: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --warna-lingkaran-ikon: #24494f;
+  --bayangan-lingkaran-ikon: 0 2px 6px rgba(0, 0, 0, 0.4);
+
+  --pastel-biru: #172a45;
+  --pastel-biru-tekst: #93c5fd;
+  --pastel-hijau-tosca: #064e3b;
+  --pastel-hijau-tosca-tekst: #5eead4;
+  --pastel-ungu: #3b2863;
+  --pastel-ungu-tekst: #ddd6fe;
+  --pastel-biru-keungu: #312e81;
+  --pastel-biru-keungu-tekst: #c7d2fe;
+  --pastel-hijau-muda: #064e3b;
+  --pastel-hijau-muda-tekst: #a7f3d0;
+  --pastel-biru-tombol: #172a45;
+  --pastel-biru-tombol-tekst: #93c5fd;
+  --pastel-kuning: #451a03;
+  --pastel-kuning-tekst: #fde68a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  /* clip (bukan hidden) tetap memotong overflow tanpa membuat scroll container,
+     agar position: sticky pada header bacaan tetap bekerja */
+  overflow-x: clip;
+}
+
+html {
+  /* Diset header saat mount; menjaga ayat tujuan tidak tertutup header ringkas. */
+  scroll-padding-top: var(--bh-scroll-offset, 0px);
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Link: hilangkan underline default, hover/focus pakai efek halus */
+a { text-decoration: none; color: inherit; }
+a:hover, a:focus { text-decoration: none; }
+
+/* Wrapper konten: satu lebar untuk seluruh halaman, responsif per breakpoint */
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 12px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  text-align: left;
+}
+@media (min-width: 640px) {
+  .wrap { padding: 16px 24px; }
+}
+@media (min-width: 1024px) {
+  .wrap { max-width: 900px; padding: 24px 16px; }
+}
+
+/* Daftar surat / juz / tersimpan: judul, tab, search, grid — semua lebar sama */
+.quran-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.quran-shell .search,
+.quran-shell .tab-bar,
+.quran-shell .grid,
+.quran-shell .ayat-list {
+  width: 100%;
+  min-width: 0;
+}
+
+h1 { text-align: center; margin: 12px 0; }
+
+/* Nav atas */
+.nav-atas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+.nav-atas h1 {
+  flex: 1;
+  text-align: center;
+  font-size: 1.4rem;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tombol kembali */
+.back {
+  padding: 10px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+  transition: border-color 120ms ease, color 120ms ease;
+  flex-shrink: 0;
+}
+.back:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+.back:focus:not(:focus-visible) { outline: none; }
+
+/* Tab: fokus keyboard pakai ring teal halus */
+.btn-sekunder:focus-visible,
+.audio-play-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn-sekunder:focus:not(:focus-visible),
+.audio-play-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Lapisan pola ornamen arabesque bersama (hero /quran & header baca surat) */
+.pola-arabesque {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background-image: url("./assets/pola-arabesque.svg");
+  background-repeat: repeat;
+  background-position: 0 0;
+  background-size: 260px 260px;
+  mix-blend-mode: soft-light;
+  opacity: 0.34;
+  -webkit-mask-image: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.72) 55%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  mask-image: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.72) 55%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  pointer-events: none;
+}
+
+.pola-arabesque--halus {
+  opacity: 0.17;
+}
+
+@media (min-width: 768px) {
+  .pola-arabesque {
+    background-size: 360px 360px;
+  }
+}

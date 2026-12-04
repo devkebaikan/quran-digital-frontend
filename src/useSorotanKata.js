@@ -27,11 +27,6 @@ export function kataDariWords(words) {
     .sort((a, b) => a.position - b.position);
 }
 
-// penanda akhir ayat (type "end")
-export function penandaAkhir(words) {
-  return (words || []).find((w) => w.type === "end") || null;
-}
-
 // Cari ayat aktif dari daftar timestamps (harus urut timestamp_from).
 // Waktu di celah antar ayat / sebelum ayat pertama: kembalikan null (tanpa sorotan).
 export function cariAyatAktif(timestamps, ms) {
