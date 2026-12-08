@@ -2,35 +2,69 @@
 .doaa-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
   z-index: 1100;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  animation: doaa-fade-in 200ms ease-out;
 }
 @media (min-width: 640px) {
-  .doaa-modal-overlay { align-items: center; padding: 24px; }
+  .doaa-modal-overlay {
+    align-items: center;
+    padding: 24px;
+  }
+}
+
+@keyframes doaa-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .doaa-modal {
   background: var(--surface);
   color: var(--text);
   width: 100%;
-  max-width: 520px;
+  max-width: 100%;
   max-height: 92dvh;
-  overflow-y: auto;
-  border-radius: 28px 28px 0 0;
-  padding: 24px 20px 32px;
-  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
   position: relative;
-  animation: doaa-slide-up 250ms ease-out;
+  box-sizing: border-box;
+  min-width: 0;
+  animation: doaa-slide-up 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
 }
-@media (min-width: 640px) {
+
+/* Tablet (640–1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
   .doaa-modal {
-    border-radius: 28px;
-    max-height: 85vh;
-    padding: 28px 28px 32px;
+    border-radius: 20px;
+    max-width: min(520px, 86vw);
+    max-height: min(78dvh, 640px);
+  }
+}
+
+/* Tablet landscape (orientation landscape & max-height 700px) */
+@media (min-width: 640px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 700px) {
+  .doaa-modal {
+    max-height: 82dvh;
+  }
+}
+
+/* Laptop (≥ 1024px) */
+@media (min-width: 1024px) {
+  .doaa-modal {
+    border-radius: 24px;
+    max-width: min(600px, 90vw);
+    max-height: min(82dvh, 720px);
   }
 }
 
@@ -39,30 +73,61 @@
   to { transform: translateY(0); opacity: 1; }
 }
 
+/* Sticky Header di dalam modal */
+.doaa-modal-sticky-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  padding: 16px 18px 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .doaa-modal-sticky-head {
+    padding: 16px 20px 10px;
+  }
+}
+@media (min-width: 1024px) {
+  .doaa-modal-sticky-head {
+    padding: 24px 28px 14px;
+  }
+}
+
 .doaa-modal-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 
 .doaa-modal-judul {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--text);
   margin: 0;
   flex: 1;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   word-break: break-word;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .doaa-modal-judul {
+    font-size: 1.1rem; /* 17-18px */
+  }
+}
+@media (min-width: 1024px) {
+  .doaa-modal-judul {
+    font-size: 1.2rem; /* 19-20px */
+  }
 }
 
 .doaa-modal-tutup {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border: none;
   border-radius: 50%;
   background: var(--surface-2);
@@ -70,6 +135,12 @@
   cursor: pointer;
   flex-shrink: 0;
   transition: background 150ms ease, color 150ms ease;
+}
+@media (min-width: 640px) {
+  .doaa-modal-tutup {
+    width: 34px;
+    height: 34px;
+  }
 }
 .doaa-modal-tutup:hover {
   background: var(--border);
@@ -82,54 +153,127 @@
 
 .doaa-modal-grup {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
-  margin-bottom: 16px;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   word-break: break-word;
   max-width: 100%;
+}
+@media (min-width: 640px) {
+  .doaa-modal-grup {
+    font-size: 0.72rem; /* 11-12px */
+    padding: 2px 10px;
+  }
+}
+
+/* Scrollable Body */
+.doaa-modal-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 18px calc(24px + env(safe-area-inset-bottom));
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+  scrollbar-gutter: stable;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .doaa-modal-body {
+    padding: 18px 20px 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .doaa-modal-body {
+    padding: 24px 28px 28px;
+  }
+}
+
+.doaa-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+.doaa-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.doaa-modal-body::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+.doaa-modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.55);
 }
 
 .doaa-modal-arab-wrap {
   background: linear-gradient(135deg, #1b4048 0%, #14343b 100%);
-  border-radius: 18px;
-  padding: 20px 24px;
-  margin-bottom: 12px;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .doaa-modal-arab-wrap {
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+}
+@media (min-width: 1024px) {
+  .doaa-modal-arab-wrap {
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-bottom: 12px;
+  }
 }
 
 .doaa-modal-arab {
   font-family: var(--font-arab);
-  font-size: clamp(1.5rem, 5vw, 2rem);
-  line-height: var(--arab-line-height);
+  font-size: clamp(1.5rem, 3.8vw, 1.7rem); /* 24-26px di tablet */
+  line-height: 1.9;
   word-spacing: var(--arab-word-spacing);
   text-align: right;
   direction: rtl;
   color: #ffffff;
   margin: 0;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
-
-/* Baris aksi salin — berada di bawah kartu Arab, bukan melayang */
-.doaa-modal-copy-bar {
-  margin-bottom: 16px;
-  padding-top: 4px;
+@media (min-width: 640px) and (max-width: 1023px) {
+  .doaa-modal-arab {
+    font-size: 1.55rem; /* ~25px */
+    line-height: 1.9;
+  }
 }
+@media (min-width: 1024px) {
+  .doaa-modal-arab {
+    font-size: 1.9rem; /* ~30px */
+    line-height: 2.05;
+  }
+}
+
+/* Baris aksi salin */
+.doaa-modal-copy-bar {
+  margin-bottom: 12px;
+  padding-top: 2px;
+}
+@media (min-width: 640px) {
+  .doaa-modal-copy-bar {
+    margin-bottom: 14px;
+  }
+}
+
 .doaa-modal-copy-row {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 6px 14px;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
@@ -152,45 +296,66 @@
 .doaa-modal-latin,
 .doaa-modal-idn,
 .doaa-modal-referensi {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .doaa-modal-latin,
+  .doaa-modal-idn,
+  .doaa-modal-referensi {
+    margin-bottom: 12px; /* 12-14px */
+  }
 }
 
 .doaa-modal-label {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
+}
+@media (min-width: 640px) {
+  .doaa-modal-label {
+    font-size: 0.68rem; /* 10-11px */
+  }
 }
 
 .doaa-modal-latin p,
 .doaa-modal-idn p {
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.9rem; /* 14-15px */
+  line-height: 1.55;
   color: var(--text);
   margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .doaa-modal-latin p,
+  .doaa-modal-idn p {
+    font-size: 0.92rem;
+  }
 }
 
 .doaa-modal-referensi p {
-  font-size: 0.85rem;
-  line-height: 1.6;
+  font-size: 0.8rem; /* 12-13px */
+  line-height: 1.5;
   color: var(--text-muted);
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .doaa-modal-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .doaa-modal-tag {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--text-muted);
