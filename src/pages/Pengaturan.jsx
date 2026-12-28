@@ -3,16 +3,19 @@ import { Link } from "react-router-dom";
 import {
   AlertCircle,
   ChevronLeft,
+  Download,
   LoaderCircle,
   MapPin,
   Palette,
   RotateCcw,
   Settings2,
+  Share2,
   Trash2,
   Volume2,
 } from "lucide-react";
 import { useAplikasi } from "../contexts/Aplikasi";
 import { hapusDataPengguna } from "../hooks/gunakanPengguna";
+import { useInstallPrompt } from "../hooks/useInstallPrompt";
 import cacheData from "../dataCache";
 import { QARI_DEFAULT_ID } from "../data/enabledQari";
 import ModalLokasi from "../components/ModalLokasi";
@@ -74,6 +77,8 @@ export default function Pengaturan() {
     useAplikasi();
 
   const [bukaModalLokasi, setBukaModalLokasi] = useState(false);
+  const { bisaPasang, sudahTerpasang, isIOS, pasang } = useInstallPrompt();
+  const [statusPasang, setStatusPasang] = useState("");
 
   const [ukuranArab, setUkuranArab] = useState(pengaturan.ukuranArab || "normal");
   const [gayaArab, setGayaArab] = useState(pengaturan.gayaArab || "lpmq");
@@ -179,6 +184,22 @@ export default function Pengaturan() {
   const ubahPengulanganDefault = (n) => {
     setPengulanganDefault(n);
     setPengaturan({ pengulanganDefault: n ?? null });
+  };
+
+  const pasangAplikasi = async () => {
+    setStatusPasang("meminta");
+    try {
+      const hasil = await pasang();
+      setStatusPasang(
+        hasil === "accepted"
+          ? "diterima"
+          : hasil === "tidak-tersedia"
+            ? "tidak-tersedia"
+            : "ditolak"
+      );
+    } catch {
+      setStatusPasang("gagal");
+    }
   };
 
   return (
@@ -381,6 +402,68 @@ export default function Pengaturan() {
             </div>
           )}
         </BagianPengaturan>
+
+        {!sudahTerpasang ? (
+          <BagianPengaturan
+            ikon={Download}
+            judul="Instal aplikasi"
+            deskripsi="Pasang Alfilaha Quran di layar utama perangkat."
+          >
+            {isIOS ? (
+              <p className="peng-bantu">
+                <Share2 size={16} strokeWidth={1.8} aria-hidden="true" />
+                <span>
+                  Ketuk tombol <strong>Bagikan</strong> di Safari, lalu pilih{" "}
+                  <strong>Tambahkan ke Layar Utama</strong>.
+                </span>
+              </p>
+            ) : bisaPasang ? (
+              <div>
+                <p className="peng-bantu">
+                  <Download size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <span>
+                    Buka aplikasi tanpa browser dan tetap simpan data di perangkat ini.
+                  </span>
+                </p>
+                <div className="peng-aksi">
+                  <button
+                    type="button"
+                    className="peng-tombol peng-tombol-utama"
+                    onClick={pasangAplikasi}
+                    disabled={statusPasang === "meminta"}
+                  >
+                    <Download size={16} aria-hidden="true" />
+                    {statusPasang === "meminta" ? "Membuka dialog…" : "Instal aplikasi"}
+                  </button>
+                </div>
+                {statusPasang === "diterima" ? (
+                  <p className="peng-bantu">
+                    Instalasi diproses. Ikuti petunjuk yang muncul di layar.
+                  </p>
+                ) : null}
+                {statusPasang === "ditolak" ? (
+                  <p className="peng-bantu">
+                    Instalasi dibatalkan. Kamu bisa mencoba lagi lewat menu browser.
+                  </p>
+                ) : null}
+                {statusPasang === "tidak-tersedia" || statusPasang === "gagal" ? (
+                  <p className="peng-bantu">
+                    Dialog instalasi tidak tersedia. Buka menu browser lalu pilih &quot;Instal
+                    aplikasi&quot;.
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <p className="peng-bantu">
+                <Download size={16} strokeWidth={1.8} aria-hidden="true" />
+                <span>
+                  Buka menu browser (⋮), lalu pilih &quot;Instal aplikasi&quot; atau
+                  &quot;Tambahkan ke Layar Utama&quot;.
+                </span>
+              </p>
+            )}
+          </BagianPengaturan>
+        ) : null}
       </div>
 
       <section className="peng-bahaya">

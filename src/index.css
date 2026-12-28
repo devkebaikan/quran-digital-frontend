@@ -7,6 +7,11 @@
   --font-quran: "LPMQ Isep Misbah", "Amiri", "Scheherazade New", serif;
   --font-surah-name: 'surah-name-v4-icon';
 
+  /* Bottom Navigation Bar tokens (Mode Terang) */
+  --bottom-bar-bg: #ffffff;
+  --bottom-bar-border: #d9e2de;
+  --bottom-bar-shadow: 0 -4px 16px rgba(16,40,32,.10);
+
   /* Design Tokens as requested */
   --bg: #F7FAFC;
   --surface: #ffffff;
@@ -49,17 +54,19 @@
   --ber-menu-ikon: #1f7a70;
   --ber-menu-badge: #18775A;
 
-  /* ===== Kartu menu seragam (mode terang): satu sumber warna ===== */
-  --menu-card-bg: #C9E3D0;           /* latar seragam semua kartu menu beranda */
-  --menu-card-bg-aktif: #AED4B8;     /* efek tekan/active: sedikit lebih gelap */
-  --menu-card-border: #A9D8BF;       /* border tipis mint senada */
-  --menu-card-shadow: 0 2px 8px rgba(20, 120, 100, 0.10);
-  --menu-card-shadow-aktif: 0 1px 4px rgba(20, 120, 100, 0.16);
-  --menu-card-teks: #0F4F45;         /* judul kartu */
-  --menu-card-sub: #365949;          /* keterangan, kontras ≥4.5:1 */
-  --menu-card-ikon: #0F5A41;        /* ikon teal tua di lingkaran terang */
-  --menu-card-ikon-bg: #ffffff;
-  --menu-card-ikon-border: #B9D9C7;
+  /* ===== Kartu menu seragam (mode terang): warna dasar sage dari palet =====
+     Varian lain: .palet-lumut, .palet-tua, .palet-oranye, .palet-cokelat di bawah. */
+  --menu-card-bg: #90B46A;
+  --menu-card-bg-aktif: #82A65C;
+  --menu-card-border: #84A85E;
+  --menu-card-teks: #FFFFFF;
+  --menu-card-sub: #FFFFFF;
+  --menu-card-ikon: #4A6220;
+  --menu-card-ikon-bg: #FFFFFF;
+  --menu-card-ikon-border: transparent;
+  --menu-card-aksen: #4A6220;
+  --menu-card-shadow: 0 2px 8px rgba(92, 119, 42, 0.10);
+  --menu-card-shadow-aktif: 0 1px 4px rgba(92, 119, 42, 0.16);
   --menu-card-ikon-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 
   --ber-quran: #E8F5EE;
@@ -213,6 +220,12 @@
 }
 
 [data-tema='gelap'] {
+  /* Bottom Navigation Bar tokens (Mode Gelap) */
+  --bottom-bar-bg: #132235;
+  --bottom-bar-border: #233b59;
+  --bottom-bar-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+
+  /* ===== Beranda: token warna container (MODE GELAP FRESH & ELEGAN) ===== */
   --bg: #0b131d;
   --surface: #132235;
   --surface-2: #1e334d;
@@ -253,17 +266,18 @@
   --ber-menu-sub: #94a3b8;
   --ber-menu-ikon: #8fd6c8;
 
-  /* ===== Kartu menu seragam (mode gelap): satu sumber warna ===== */
-  --menu-card-bg: #164238;
-  --menu-card-bg-aktif: #0D2F28;
-  --menu-card-border: #2C7A66;
+  /* ===== Kartu menu seragam (mode gelap): warna dasar sage dari palet ===== */
+  --menu-card-bg: #536B3A;
+  --menu-card-bg-aktif: #475D31;
+  --menu-card-border: #66814A;
+  --menu-card-teks: #FFFFFF;
+  --menu-card-sub: #FFFFFF;
+  --menu-card-ikon: #3F5520;
+  --menu-card-ikon-bg: #F3F6EC;
+  --menu-card-ikon-border: transparent;
+  --menu-card-aksen: #A9C98A;
   --menu-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   --menu-card-shadow-aktif: 0 1px 4px rgba(0, 0, 0, 0.50);
-  --menu-card-teks: #CCFBF1;
-  --menu-card-sub: #94A3B8;
-  --menu-card-ikon: #8FD6C8;
-  --menu-card-ikon-bg: #1E3A35;
-  --menu-card-ikon-border: rgba(255, 255, 255, 0.10);
   --menu-card-ikon-shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
 
   --ber-quran: #113038;
@@ -518,4 +532,96 @@ h1 { text-align: center; margin: 12px 0; }
   .pola-arabesque {
     background-size: 360px 360px;
   }
+}
+
+/* ===== Varian palet kartu =====
+   Warna palet dipakai langsung sebagai latar kartu; ikon netral di lingkaran putih.
+   Mode gelap memakai versi lebih redup. */
+.palet-lumut {
+  --menu-card-bg: #7EA03F;
+  --menu-card-bg-aktif: #719236;
+  --menu-card-border: #739438;
+  --menu-card-teks: #FFFFFF;
+  --menu-card-sub: #FFFFFF;
+  --menu-card-ikon: #4A6220;
+  --menu-card-ikon-bg: #FFFFFF;
+  --menu-card-ikon-border: transparent;
+  --menu-card-aksen: #4A6220;
+}
+[data-tema='gelap'] .palet-lumut {
+  --menu-card-bg: #566F2A;
+  --menu-card-bg-aktif: #4A6023;
+  --menu-card-border: #6B8838;
+  --menu-card-teks: #FFFFFF;
+  --menu-card-sub: #FFFFFF;
+  --menu-card-ikon: #3F5520;
+  --menu-card-ikon-bg: #F3F6EC;
+  --menu-card-ikon-border: transparent;
+  --menu-card-aksen: #A9C98A;
+}
+.palet-tua {
+  --menu-card-bg: #5C772A;
+  --menu-card-bg-aktif: #4F6723;
+  --menu-card-border: #526B25;
+  --menu-card-teks: #FFFFFF;
+  --menu-card-sub: #FFFFFF;
+  --menu-card-ikon: #5C772A;
+  --menu-card-ikon-bg: #FFFFFF;
+  --menu-card-ikon-border: transparent;
+  --menu-card-aksen: #3B4E19;
+}
+[data-tema='gelap'] .palet-tua {
+  --menu-card-bg: #435720;
+  --menu-card-bg-aktif: #384A1A;
+  --menu-card-border: #5C772A;
+  --menu-card-teks: #FFFFFF;
+  --menu-card-sub: #FFFFFF;
+  --menu-card-ikon: #435720;
+  --menu-card-ikon-bg: #F3F6EC;
+  --menu-card-ikon-border: transparent;
+  --menu-card-aksen: #A9C98A;
+}
+.palet-oranye {
+  --menu-card-bg: #DC964E;
+  --menu-card-bg-aktif: #CF8840;
+  --menu-card-border: #D08A43;
+  --menu-card-teks: #FFFFFF;
+  --menu-card-sub: #FFFFFF;
+  --menu-card-ikon: #9A5820;
+  --menu-card-ikon-bg: #FFFFFF;
+  --menu-card-ikon-border: transparent;
+  --menu-card-aksen: #9A5820;
+}
+[data-tema='gelap'] .palet-oranye {
+  --menu-card-bg: #8E5B29;
+  --menu-card-bg-aktif: #7B4E22;
+  --menu-card-border: #AB7239;
+  --menu-card-teks: #FFFFFF;
+  --menu-card-sub: #FFFFFF;
+  --menu-card-ikon: #8A5320;
+  --menu-card-ikon-bg: #F3F6EC;
+  --menu-card-ikon-border: transparent;
+  --menu-card-aksen: #E9B27A;
+}
+.palet-cokelat {
+  --menu-card-bg: #AE6C32;
+  --menu-card-bg-aktif: #9C5E29;
+  --menu-card-border: #A0622C;
+  --menu-card-teks: #FFFFFF;
+  --menu-card-sub: #FFFFFF;
+  --menu-card-ikon: #AE6C32;
+  --menu-card-ikon-bg: #FFFFFF;
+  --menu-card-ikon-border: transparent;
+  --menu-card-aksen: #7A4819;
+}
+[data-tema='gelap'] .palet-cokelat {
+  --menu-card-bg: #74451D;
+  --menu-card-bg-aktif: #633A17;
+  --menu-card-border: #8F5828;
+  --menu-card-teks: #FFFFFF;
+  --menu-card-sub: #FFFFFF;
+  --menu-card-ikon: #74451D;
+  --menu-card-ikon-bg: #F3F6EC;
+  --menu-card-ikon-border: transparent;
+  --menu-card-aksen: #E9B27A;
 }

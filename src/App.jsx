@@ -14,11 +14,13 @@ import Bersedekah from "./pages/Bersedekah";
 import Pengaturan from "./pages/Pengaturan";
 import NotFound from "./pages/NotFound";
 import Doa from "./pages/Doa";
+import InstallPrompt from "./components/InstallPrompt";
 
 export default function App() {
   useAplikasi();
 
   return (
+    <>
     <Routes>
       <Route path="/" element={<Beranda />} />
       <Route path="/quran" element={<Quran />} />
@@ -36,5 +38,7 @@ export default function App() {
       <Route path="/doa" element={<Doa />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
+    <InstallPrompt />
+    </>
   );
 }

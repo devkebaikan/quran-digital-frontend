@@ -1,10 +1,17 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import { registerSW } from "virtual:pwa-register";
 import "./index.css";
 import { PenyediaAplikasi } from "./contexts/Aplikasi";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+// Impor di awal agar event `beforeinstallprompt` tidak terlewat sebelum
+// halaman Pengaturan dibuka.
+import "./hooks/useInstallPrompt";
 import App from "./App.jsx";
+
+// registerType 'autoUpdate': versi baru langsung aktif dan halaman dimuat ulang.
+registerSW({ immediate: true });
 
 // Tangkap uncaught error dan tampilkan di layar jika React gagal start
 if (typeof window !== "undefined") {

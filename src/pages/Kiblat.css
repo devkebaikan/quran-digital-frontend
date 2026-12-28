@@ -5,7 +5,7 @@
   --kb-emas: #d4af37;
   --kb-sesuai: #16a34a;
   max-width: 620px;
-  padding-bottom: 32px;
+  padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
   text-align: center;
 }
 

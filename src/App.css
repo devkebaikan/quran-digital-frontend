@@ -1622,7 +1622,7 @@
   transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 .mobile-baris-kecil:hover {
-  border-color: var(--menu-card-ikon);
+  border-color: var(--menu-card-aksen);
   box-shadow: var(--menu-card-shadow-aktif);
 }
 .mobile-baris-kecil:active {
@@ -1630,7 +1630,7 @@
   box-shadow: var(--menu-card-shadow-aktif);
 }
 .mobile-baris-kecil:focus-visible {
-  outline: 2px solid var(--menu-card-ikon);
+  outline: 2px solid var(--menu-card-aksen);
   outline-offset: 2px;
 }
 .mobile-kecil-ikon {
@@ -1674,7 +1674,7 @@
   transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 .mobile-baris-besar:hover {
-  border-color: var(--menu-card-ikon);
+  border-color: var(--menu-card-aksen);
   box-shadow: var(--menu-card-shadow-aktif);
 }
 .mobile-baris-besar:active {
@@ -1682,7 +1682,7 @@
   box-shadow: var(--menu-card-shadow-aktif);
 }
 .mobile-baris-besar:focus-visible {
-  outline: 2px solid var(--menu-card-ikon);
+  outline: 2px solid var(--menu-card-aksen);
   outline-offset: 2px;
 }
 .mobile-besar-ikon {
@@ -1725,8 +1725,15 @@
   border: 1px solid var(--menu-card-border);
   box-shadow: var(--menu-card-shadow);
 }
+/* Teks putih di kartu berwarna: bayangan halus supaya tetap terbaca */
+.mobile-baris-kecil,
+.mobile-baris-besar,
+.mobile-sisa-menu-grid .kartu-menu,
+.toko-card-nama {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
 .mobile-sisa-menu-grid .kartu-menu:hover {
-  border-color: var(--menu-card-ikon);
+  border-color: var(--menu-card-aksen);
   box-shadow: var(--menu-card-shadow-aktif);
 }
 .mobile-sisa-menu-grid .kartu-menu:active {
@@ -1754,6 +1761,28 @@
 }
 @media (min-width: 640px) {
   .kartu-menu-kiblat-tall { min-height: 200px; }
+}
+
+/* Kartu lebar penuh (Digital Tasbih): selalu horizontal, ikon di kiri */
+.mobile-sisa-menu-grid .kartu-menu.kartu-menu-lebar {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 14px;
+  min-height: 80px;
+  padding: 12px 18px;
+}
+.kartu-menu-lebar .kartu-isi {
+  text-align: left;
+}
+@media (min-width: 640px) {
+  .mobile-sisa-menu-grid .kartu-menu.kartu-menu-lebar {
+    gap: 16px;
+    padding: 16px 20px;
+    min-height: 96px;
+  }
 }
 
 /* Pill: ikon bulat di kiri, teks di samping, rata kiri, border-radius penuh */
@@ -1903,7 +1932,7 @@
 }
 @media (min-width: 640px) {
   .toko-grid-kategori {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1937,9 +1966,11 @@
   outline: none;
 }
 
-/* Warna card kategori (biru muda, seperti referensi sajadah) */
-.toko-card-item.toko-warna-biru { background: #dbeafe; }
-[data-tema='gelap'] .toko-card-item.toko-warna-biru { background: #1e3a5f; }
+/* Warna card kategori: satu palet dengan kartu menu beranda */
+.toko-card-item {
+  background: var(--menu-card-bg);
+  border-color: var(--menu-card-border);
+}
 
 /* Nama kategori di kiri bawah card tanpa foto */
 .toko-card-nama {
@@ -1949,14 +1980,13 @@
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.3;
-  color: var(--text);
+  color: var(--menu-card-teks);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
   min-width: 0;
 }
-[data-tema='gelap'] .toko-card-nama { color: #f8fafc; }
 
 /* Kalau field gambar diisi: foto + gradient, label putih di kiri bawah */
 .toko-card-foto {
@@ -1989,6 +2019,15 @@
   min-width: 0;
 }
 
+/* HP kecil: nama kategori panjang tetap muat dua baris */
+@media (max-width: 359px) {
+  .toko-card-nama,
+  .toko-card-label {
+    padding: 14px;
+    font-size: 1rem;
+  }
+}
+
 /* ===== Halaman brand per kategori ===== */
 .toko-grid-brand {
   display: grid;
@@ -2015,14 +2054,11 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
-/* Area gambar kosong (blok biru muda) dengan rasio 4:5 */
+/* Area gambar kosong (blok warna palet) dengan rasio 4:5 */
 .toko-brand-gambar {
   aspect-ratio: 4 / 5;
   width: 100%;
-  background: #dbeafe;
-}
-[data-tema='gelap'] .toko-brand-gambar {
-  background: #1e3a5f;
+  background: var(--menu-card-bg);
 }
 
 .toko-brand-tombol {
@@ -2761,4 +2797,71 @@
 .doaa-retry-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+/* ===== Safe area perangkat berponi (PWA standalone / iPhone) =====
+   max() menjaga padding lama pada perangkat tanpa safe area (env = 0). */
+.beranda {
+  padding-top: max(16px, env(safe-area-inset-top, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(48px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+}
+.wrap {
+  padding-top: max(16px, env(safe-area-inset-top, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+}
+@media (min-width: 640px) {
+  .wrap {
+    padding-top: max(16px, env(safe-area-inset-top, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+  }
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-top: max(24px, env(safe-area-inset-top, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+  }
+}
+/* Halaman dengan padding sendiri: pertahankan nilai aslinya + safe area. */
+.doaa-shell {
+  padding-top: max(16px, env(safe-area-inset-top, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(40px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+}
+@media (min-width: 640px) {
+  .doaa-shell {
+    padding-top: max(24px, env(safe-area-inset-top, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  .doaa-shell {
+    padding-top: max(32px, env(safe-area-inset-top, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+  }
+}
+.toko-container {
+  padding-top: max(24px, env(safe-area-inset-top, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+}
+@media (min-width: 1024px) {
+  .toko-container {
+    padding-top: max(32px, env(safe-area-inset-top, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+  }
 }

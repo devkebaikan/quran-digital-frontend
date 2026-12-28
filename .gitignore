@@ -13,7 +13,48 @@ dist-ssr
 *.local
 
 # Editor directories and files
-.vscode/*
+.vscode/Tolong ubah warna SEMUA kartu di beranda quran_frontend hanya memakai dua warna utama di bawah, dikombinasikan lewat gradasi. Hanya warna: JANGAN ubah layout, ukuran, teks, ikon, routing, atau fungsi.
+
+JANGAN DIUBAH:
+- Kartu hero paling atas (tanggal, Zuhur, Surakarta, badge emas).
+- Header "Assalamu'alaikum".    
+
+HAPUS dulu semua warna kartu lama (peach, krem, oranye, cokelat, hijau tua/pekat, border warna-warni) lalu ganti dengan sistem ini.
+
+DUA WARNA UTAMA (buat CSS variable di satu tempat):
+--green-1:  #94B76F;   /* hijau muda */
+--green-2:  #80A040;   /* hijau zaitun */
+Turunan (hanya variasi terang/gelap dari dua warna di atas):
+--green-1-light: #B3CD93;
+--green-2-deep:  #6F8F35;
+--icon-green:    #4E6A22;   /* warna ikon */
+--ink:           #162B04;   /* teks di semua kartu */
+--shadow:        0 3px 10px rgba(60,85,20,0.18);
+
+DUA JENIS GRADASI (arah 135deg):
+--grad-a: linear-gradient(135deg, var(--green-1-light) 0%, var(--green-1) 45%, var(--green-2) 100%);   /* terang dominan */
+--grad-b: linear-gradient(135deg, var(--green-2) 0%, var(--green-2-deep) 100%);   /* zaitun dominan */
+--grad-c: linear-gradient(135deg, var(--green-2) 0%, var(--green-1) 60%, var(--green-1-light) 100%);   /* zaitun ke muda */
+
+PEMBAGIAN (kartu bersebelahan harus beda gradasi):
+1. Kartu sambutan "Yuk Mulai Langkah Kebaikanmu": gradasi dari #DCEBC4 ke --green-1-light (lebih terang dari kartu menu supaya jadi pembuka yang lembut). Judul --ink.
+2. Terakhir Baca: --grad-a. Digital Tasbih: --grad-c.
+3. Al-Qur'an: --grad-b (kartu paling tegas). Jadwal Shalat: --grad-a.
+4. Kiblat: --grad-c.
+5. Doa-doa: --grad-b. Pengaturan: --grad-a.
+6. Bersedekah: --grad-a. Toko: --grad-b.
+
+ATURAN UMUM:
+- Teks judul dan subjudul semua kartu pakai --ink (subjudul opacity 0.8). Jangan ada teks putih.
+- Lingkaran ikon putih (#FFFFFF) dengan bayangan tipis, ikon berwarna --icon-green dan harus terlihat jelas.
+- Border: 1px solid rgba(255,255,255,0.35) saja, sama untuk semua kartu. Tidak ada border gelap atau berwarna lain.
+- Bayangan sama untuk semua kartu (--shadow). Radius dan padding tetap.
+- Hover/active: cerahkan sekitar 4%, naik 1px (translateY(-1px)), transisi 150ms. Border tidak berubah.
+
+MODE GELAP:
+- Cek mode gelap di /pengaturan. Kartu boleh memakai versi sedikit lebih gelap dari dua hijau yang sama, tetapi semua teks tetap harus terbaca jelas.
+
+Setelah selesai, jalankan build/lint sampai tanpa error, lalu sebutkan file apa saja yang diubah.*
 !.vscode/extensions.json
 .idea
 .DS_Store

@@ -12,44 +12,60 @@ const KATEGORI = [
   {
     slug: "mukena",
     nama: "Mukena",
-    warna: "biru",
+    warna: "sage",
     gambar: "",
     brand: [],
   },
   {
     slug: "jilbab",
     nama: "Jilbab",
-    warna: "biru",
+    warna: "sage",
     gambar: "",
     brand: [],
   },
   {
     slug: "sajadah",
     nama: "Sajadah",
-    warna: "biru",
+    warna: "sage",
     gambar: "",
     brand: [],
   },
   {
     slug: "baju-muslim-pria",
     nama: "Baju Muslim Pria",
-    warna: "biru",
+    warna: "sage",
     gambar: "",
     brand: ["Cutoff", "Baihaqi", "Broodis", "Muslimadani"],
   },
   {
     slug: "baju-muslim-wanita",
     nama: "Baju Muslim Wanita",
-    warna: "biru",
+    warna: "sage",
     gambar: "",
     brand: [],
   },
   {
     slug: "peci-dan-sarung",
     nama: "Peci dan Sarung",
-    warna: "biru",
+    warna: "sage",
     gambar: "",
     brand: [],
+  },
+  {
+    slug: "bibit",
+    nama: "Bibit",
+    warna: "lumut",
+    gambar: "",
+    brand: [],
+    pesanKosong: "Produk bibit segera hadir.",
+  },
+  {
+    slug: "pupuk",
+    nama: "Pupuk",
+    warna: "cokelat",
+    gambar: "",
+    brand: [],
+    pesanKosong: "Produk pupuk segera hadir.",
   },
 ];
 
@@ -69,7 +85,7 @@ export default function Toko() {
           {KATEGORI.map((k) => (
             <Link
               to={`/toko/${k.slug}`}
-              className={`toko-card-item toko-warna-${k.warna}`}
+              className={`toko-card-item palet-${k.warna}`}
               key={k.slug}
             >
               {k.gambar ? (
@@ -113,7 +129,7 @@ export default function Toko() {
         <div className="toko-grid-brand">
           {kategoriAktif.brand.map((namaBrand) => (
             <div className="toko-card-brand" key={namaBrand}>
-              <div className={`toko-brand-gambar toko-warna-${kategoriAktif.warna}`} />
+              <div className={`toko-brand-gambar palet-${kategoriAktif.warna}`} />
               <button
                 type="button"
                 className="toko-brand-tombol"
@@ -128,7 +144,7 @@ export default function Toko() {
         </div>
       ) : (
         <div className="toko-kosong-pesan">
-          <p>Brand untuk kategori ini segera hadir.</p>
+          <p>{kategoriAktif.pesanKosong ?? "Brand untuk kategori ini segera hadir."}</p>
           <Link to="/toko" className="toko-kembali-btn">Kembali ke /toko</Link>
         </div>
       )}

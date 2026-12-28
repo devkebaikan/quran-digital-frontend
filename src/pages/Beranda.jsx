@@ -11,12 +11,16 @@ import {
   HeartHandshake,
   MapPin,
   MoreHorizontal,
+  LayoutDashboard,
 } from "lucide-react";
 import ModalLokasi from "../components/ModalLokasi";
 import HeroBanner from "../components/HeroBanner";
 import { useAplikasi } from "../contexts/Aplikasi";
 import { formatMasehi, formatHijriah } from "../utils/hijri";
 import { apiGet } from "../utils/api";
+
+const URL_DASHBOARD_SANTRI =
+  import.meta.env.VITE_DASHBOARD_SANTRI_URL || "http://localhost:5173/dashboard-santri";
 
 export default function Beranda() {
   const { lokasi, terakhirBaca } = useAplikasi();
@@ -181,18 +185,18 @@ export default function Beranda() {
               <div className="mobile-kecil-ikon"><Bookmark size={18} /></div>
               <span className="mobile-kecil-teks">Terakhir Baca</span>
             </Link>
-            <Link to="/tasbih" className="mobile-baris-kecil">
-              <div className="mobile-kecil-ikon"><Timer size={18} /></div>
-              <span className="mobile-kecil-teks">Digital Tasbih</span>
-            </Link>
+            <a href={URL_DASHBOARD_SANTRI} className="mobile-baris-kecil">
+              <div className="mobile-kecil-ikon"><LayoutDashboard size={18} /></div>
+              <span className="mobile-kecil-teks">Aktivitasku</span>
+            </a>
           </div>
 
           <div className="mobile-baris-besar-grid">
-            <Link to="/quran" className="mobile-baris-besar kartu-alquran">
+            <Link to="/quran" className="mobile-baris-besar kartu-alquran palet-tua">
               <div className="mobile-besar-ikon"><BookOpen size={24} /></div>
               <strong>Al-Qur'an</strong>
             </Link>
-            <Link to="/jadwal-shalat" className="mobile-baris-besar kartu-jadwal-shalat">
+            <Link to="/jadwal-shalat" className="mobile-baris-besar kartu-jadwal-shalat palet-tua">
               <div className="mobile-besar-ikon"><Clock size={24} /></div>
               <strong>Jadwal Shalat</strong>
             </Link>
@@ -200,7 +204,7 @@ export default function Beranda() {
 
           <div className="mobile-sisa-menu-grid">
             {/* Kolom kiri: Kiblat tinggi */}
-            <Link to="/kiblat" className="kartu-menu kartu-kiblat kartu-menu-kiblat-tall">
+            <Link to="/kiblat" className="kartu-menu kartu-kiblat kartu-menu-kiblat-tall palet-lumut">
               <div className="kartu-ikon"><Compass size={22} /></div>
               <div className="kartu-isi">
                 <strong>Kiblat</strong>
@@ -229,7 +233,7 @@ export default function Beranda() {
               href="https://alfilaha.id/"
               target="_blank"
               rel="noopener noreferrer"
-              className="kartu-menu kartu-bersedekah"
+              className="kartu-menu kartu-bersedekah palet-oranye"
             >
               <div className="kartu-ikon"><HeartHandshake size={22} /></div>
               <div className="kartu-isi">
@@ -237,11 +241,20 @@ export default function Beranda() {
                 <small>Salurkan kebaikan</small>
               </div>
             </a>
-            <Link to="/toko" className="kartu-menu kartu-toko">
+            <Link to="/toko" className="kartu-menu kartu-toko palet-cokelat">
               <div className="kartu-ikon"><ShoppingBag size={22} /></div>
               <div className="kartu-isi">
-                <strong>Toko</strong>
-                <small>Brand lokal</small>
+                <strong>Toko Tani</strong>
+                <small>Bibit & Pupuk</small>
+              </div>
+            </Link>
+
+            {/* Baris ketiga: Digital Tasbih (lebar penuh) */}
+            <Link to="/tasbih" className="kartu-menu kartu-tasbih kartu-menu-lebar">
+              <div className="kartu-ikon"><Timer size={22} /></div>
+              <div className="kartu-isi">
+                <strong>Digital Tasbih</strong>
+                <small>Hitung dzikir harianmu</small>
               </div>
             </Link>
           </div>
