@@ -66,4 +66,3 @@ Setelah selesai, jalankan build/lint sampai tanpa error, lalu sebutkan file apa 
 .env
 .env.*
 !.env.example
-public/fonts/
