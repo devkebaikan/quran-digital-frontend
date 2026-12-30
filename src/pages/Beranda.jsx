@@ -19,8 +19,8 @@ import { useAplikasi } from "../contexts/Aplikasi";
 import { formatMasehi, formatHijriah } from "../utils/hijri";
 import { apiGet } from "../utils/api";
 
-const URL_DASHBOARD_SANTRI =
-  import.meta.env.VITE_DASHBOARD_SANTRI_URL || "http://localhost:5173/dashboard-santri";
+const URL_AKTIVITASKU = "https://alfilaha.id/login-santri";
+const URL_DONASI = "https://alfilaha.id/donasi";
 
 export default function Beranda() {
   const { lokasi, terakhirBaca } = useAplikasi();
@@ -185,7 +185,7 @@ export default function Beranda() {
               <div className="mobile-kecil-ikon"><Bookmark size={18} /></div>
               <span className="mobile-kecil-teks">Terakhir Baca</span>
             </Link>
-            <a href={URL_DASHBOARD_SANTRI} className="mobile-baris-kecil">
+            <a href={URL_AKTIVITASKU} className="mobile-baris-kecil">
               <div className="mobile-kecil-ikon"><LayoutDashboard size={18} /></div>
               <span className="mobile-kecil-teks">Aktivitasku</span>
             </a>
@@ -230,7 +230,7 @@ export default function Beranda() {
 
             {/* Baris kedua: Bersedekah & Toko */}
             <a
-              href="https://alfilaha.id/"
+              href={URL_DONASI}
               target="_blank"
               rel="noopener noreferrer"
               className="kartu-menu kartu-bersedekah palet-oranye"

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
 
-const URL_DONASI = "https://alfilaha.id/";
+const URL_DONASI = "https://alfilaha.id/donasi";
 
 export default function Bersedekah() {
   return (
